@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Colores oficiales de Häagen-Dazs optimizados para tema claro */
+  --background: oklch(0.98 0.01 20); /* Fondo crema premium */
+  --foreground: oklch(0.12 0.05 0); /* Texto negro profundo */
+  --card: oklch(0.99 0.005 20); /* Tarjetas blanco crema premium */
+  --card-foreground: oklch(0.12 0.05 0); /* Texto negro en tarjetas */
+  --popover: oklch(0.99 0.005 20); /* Popovers blanco crema */
+  --popover-foreground: oklch(0.12 0.05 0); /* Texto negro en popovers */
+  --primary: oklch(0.32 0.18 15); /* Rojo vino profundo Häagen-Dazs */
+  --primary-foreground: oklch(0.98 0.01 20); /* Texto crema en primario */
+  --secondary: oklch(0.78 0.15 45); /* Dorado elegante más vibrante */
+  --secondary-foreground: oklch(0.12 0.05 0); /* Texto negro en secundario */
+  --muted: oklch(0.94 0.02 20); /* Elementos silenciados crema suave */
+  --muted-foreground: oklch(0.48 0.08 15); /* Texto silenciado rojo vino suave */
+  --accent: oklch(0.78 0.15 45); /* Dorado para acentos */
+  --accent-foreground: oklch(0.12 0.05 0); /* Texto negro en acentos */
+  --destructive: oklch(0.58 0.22 15); /* Rojo vino más claro para destructivo */
+  --destructive-foreground: oklch(0.98 0.01 20); /* Texto crema en destructivo */
+  --border: oklch(0.88 0.06 25); /* Bordes dorado suave */
+  --input: oklch(0.97 0.015 20); /* Inputs crema claro */
+  --ring: oklch(0.32 0.18 15 / 0.7); /* Anillo de foco rojo vino */
+  --chart-1: oklch(0.32 0.18 15); /* Rojo vino para gráficos */
+  --chart-2: oklch(0.78 0.15 45); /* Dorado para gráficos */
+  --chart-3: oklch(0.22 0.12 10); /* Rojo vino más oscuro */
+  --chart-4: oklch(0.88 0.1 50); /* Dorado claro */
+  --chart-5: oklch(0.48 0.15 20); /* Rojo vino medio */
+  --radius: 0.875rem;
+  --sidebar: oklch(0.32 0.18 15); /* Sidebar rojo vino */
+  --sidebar-foreground: oklch(0.98 0.01 20); /* Texto crema en sidebar */
+  --sidebar-primary: oklch(0.78 0.15 45); /* Primario dorado en sidebar */
+  --sidebar-primary-foreground: oklch(0.12 0.05 0); /* Texto negro en sidebar primario */
+  --sidebar-accent: oklch(0.88 0.1 50); /* Acento dorado claro en sidebar */
+  --sidebar-accent-foreground: oklch(0.12 0.05 0); /* Texto negro en acento sidebar */
+  --sidebar-border: oklch(0.88 0.06 25); /* Bordes dorado en sidebar */
+  --sidebar-ring: oklch(0.78 0.15 45 / 0.7); /* Anillo dorado en sidebar */
+}
+
+.dark {
+  /* Tema oscuro profesional manteniendo elegancia Häagen-Dazs */
+  --background: oklch(0.06 0.02 15); /* Fondo negro profundo con tinte rojo vino */
+  --foreground: oklch(0.96 0.015 25); /* Texto crema dorado brillante */
+  --card: oklch(0.09 0.025 15); /* Tarjetas negro rojo vino elegante */
+  --card-foreground: oklch(0.96 0.015 25); /* Texto crema en tarjetas */
+  --popover: oklch(0.08 0.02 15); /* Popovers negro rojo vino */
+  --popover-foreground: oklch(0.96 0.015 25); /* Texto crema en popovers */
+  --primary: oklch(0.52 0.2 15); /* Rojo vino más brillante para contraste */
+  --primary-foreground: oklch(0.98 0.01 20); /* Texto crema en primario */
+  --secondary: oklch(0.82 0.18 45); /* Dorado más brillante en oscuro */
+  --secondary-foreground: oklch(0.06 0.02 15); /* Texto oscuro en secundario */
+  --muted: oklch(0.12 0.03 15); /* Elementos silenciados oscuros */
+  --muted-foreground: oklch(0.68 0.1 30); /* Texto silenciado dorado suave */
+  --accent: oklch(0.82 0.18 45); /* Dorado brillante para acentos */
+  --accent-foreground: oklch(0.06 0.02 15); /* Texto oscuro en acentos */
+  --destructive: oklch(0.62 0.25 15); /* Rojo vino brillante para destructivo */
+  --destructive-foreground: oklch(0.98 0.01 20); /* Texto crema en destructivo */
+  --border: oklch(0.18 0.04 20); /* Bordes oscuros con tinte dorado */
+  --input: oklch(0.09 0.025 15); /* Inputs oscuros elegantes */
+  --ring: oklch(0.52 0.2 15 / 0.8); /* Anillo rojo vino más brillante */
+  --chart-1: oklch(0.52 0.2 15);
+  --chart-2: oklch(0.82 0.18 45);
+  --chart-3: oklch(0.42 0.18 10);
+  --chart-4: oklch(0.92 0.12 50);
+  --chart-5: oklch(0.62 0.18 20);
+  --sidebar: oklch(0.08 0.025 15);
+  --sidebar-foreground: oklch(0.88 0.08 28);
+  --sidebar-primary: oklch(0.82 0.18 45);
+  --sidebar-primary-foreground: oklch(0.06 0.02 15);
+  --sidebar-accent: oklch(0.72 0.15 40);
+  --sidebar-accent-foreground: oklch(0.06 0.02 15);
+  --sidebar-border: oklch(0.18 0.04 20);
+  --sidebar-ring: oklch(0.82 0.18 45 / 0.8);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Mejorado fondo profesional con gradientes más elegantes */
+    background-image: radial-gradient(circle at 20% 80%, oklch(0.32 0.18 15 / 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, oklch(0.78 0.15 45 / 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, oklch(0.48 0.12 30 / 0.03) 0%, transparent 70%),
+      linear-gradient(135deg, oklch(0.99 0.005 20) 0%, oklch(0.97 0.02 25) 50%, oklch(0.98 0.01 22) 100%);
+
+    /* Modo oscuro con gradientes más sofisticados */
+    .dark & {
+      background-image: radial-gradient(circle at 20% 80%, oklch(0.52 0.2 15 / 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, oklch(0.82 0.18 45 / 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, oklch(0.28 0.15 25 / 0.06) 0%, transparent 70%),
+        linear-gradient(135deg, oklch(0.06 0.02 15) 0%, oklch(0.08 0.025 18) 50%, oklch(0.07 0.022 16) 100%);
+    }
+  }
+
+  /* Efectos de brillo premium más refinados */
+  .glow-premium {
+    box-shadow: 0 2px 4px oklch(0.32 0.18 15 / 0.15), 0 8px 16px oklch(0.78 0.15 45 / 0.12), 0 16px 32px
+      oklch(0.32 0.18 15 / 0.08), inset 0 1px 0 oklch(0.78 0.15 45 / 0.1);
+
+    .dark & {
+      box-shadow: 0 2px 4px oklch(0.52 0.2 15 / 0.25), 0 8px 16px oklch(0.82 0.18 45 / 0.18), 0 16px 32px
+        oklch(0.52 0.2 15 / 0.12), inset 0 1px 0 oklch(0.82 0.18 45 / 0.15);
+    }
+  }
+
+  .glow-premium-subtle {
+    box-shadow: 0 1px 3px oklch(0.32 0.18 15 / 0.12), 0 4px 12px oklch(0.78 0.15 45 / 0.08), 0 8px 20px
+      oklch(0.32 0.18 15 / 0.04);
+
+    .dark & {
+      box-shadow: 0 1px 3px oklch(0.52 0.2 15 / 0.2), 0 4px 12px oklch(0.82 0.18 45 / 0.15), 0 8px 20px
+        oklch(0.52 0.2 15 / 0.08);
+    }
+  }
+
+  /* Agregando nuevos efectos de brillo para elementos especiales */
+  .glow-gold {
+    box-shadow: 0 0 20px oklch(0.78 0.15 45 / 0.3), 0 0 40px oklch(0.78 0.15 45 / 0.2), 0 0 60px
+      oklch(0.78 0.15 45 / 0.1);
+
+    .dark & {
+      box-shadow: 0 0 20px oklch(0.82 0.18 45 / 0.4), 0 0 40px oklch(0.82 0.18 45 / 0.3), 0 0 60px
+        oklch(0.82 0.18 45 / 0.15);
+    }
+  }
+
+  .glow-burgundy {
+    box-shadow: 0 0 15px oklch(0.32 0.18 15 / 0.4), 0 0 30px oklch(0.32 0.18 15 / 0.2), 0 0 45px
+      oklch(0.32 0.18 15 / 0.1);
+
+    .dark & {
+      box-shadow: 0 0 15px oklch(0.52 0.2 15 / 0.5), 0 0 30px oklch(0.52 0.2 15 / 0.3), 0 0 45px
+        oklch(0.52 0.2 15 / 0.15);
+    }
+  }
+
+  /* Animaciones más suaves y profesionales */
+  .animate-fade-in {
+    animation: fadeInPremium 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-slide-up {
+    animation: slideUpPremium 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeInPremium {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slideUpPremium {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes glowPulse {
+    0%,
+    100% {
+      box-shadow: 0 0 20px oklch(0.78 0.15 45 / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px oklch(0.78 0.15 45 / 0.5), 0 0 40px oklch(0.78 0.15 45 / 0.3);
+    }
+  }
+
+  /* Mejoras para elementos interactivos */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px oklch(0.32 0.18 15 / 0.15), 0 16px 35px oklch(0.78 0.15 45 / 0.1);
+  }
+
+  .dark .hover-lift:hover {
+    box-shadow: 0 8px 25px oklch(0.52 0.2 15 / 0.25), 0 16px 35px oklch(0.82 0.18 45 / 0.15);
+  }
+
+  /* Estilos para elementos premium */
+  .premium-border {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, oklch(0.32 0.18 15), oklch(0.78 0.15 45)) border-box;
+  }
+
+  .dark .premium-border {
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, oklch(0.52 0.2 15), oklch(0.82 0.18 45)) border-box;
+  }
+}
